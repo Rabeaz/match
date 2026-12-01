@@ -163,7 +163,8 @@ dialog::backdrop{background:rgba(30,30,10,.5)}
 .p-img.wide .pimg{width:100%;max-width:none;height:auto;max-height:280px;object-fit:cover;border-radius:0;box-shadow:none}
 .p-img.wide .pcta{position:absolute;bottom:12px;inset-inline-end:14px}
 @media(max-width:620px){.p-img{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}.p-img .pimg{height:124px;max-width:42%}.p-img .pt{flex:1 1 0;padding-top:16px;gap:6px}.p-img .ph{font-size:19px}.p-img .pcats{display:none}.p-img .psub{font-size:13px}.p-img:not(.wide) .pcta{flex-basis:100%;justify-content:center}}
-#pPrev{max-width:100%;max-height:140px;border-radius:14px;border:1px solid var(--bd);align-self:flex-start}
+@media(max-width:620px){.p-ad{flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;gap:12px;padding:20px 18px 18px}.p-ad .pmeg{display:grid;width:64px;box-shadow:0 0 0 6px rgba(245,240,198,.18)}.p-ad .pt{flex:1 1 0;padding-top:0;gap:6px}.p-ad .ph{font-size:20px}.p-ad .psub{font-size:13px}.p-ad .pcta{flex-basis:100%;justify-content:center;align-self:auto}.p-img{align-content:center}}
+#aList{display:flex;flex-direction:column;gap:12px}.adtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.adbtns{display:flex;align-items:center;gap:6px}.adbtns .ib:disabled{opacity:.35;cursor:default}.aprev{max-width:100%;max-height:130px;border-radius:12px;border:1px solid var(--bd);align-self:flex-start}
 .siteinfo{margin:16px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .stats[hidden]{display:none}
@@ -208,6 +209,7 @@ dialog::backdrop{background:rgba(30,30,10,.5)}
 <button class="btn" type="button" id="ePaste">لصق نص</button>
 <button class="btn" type="button" id="eAdd">＋ مباراة</button>
 <button class="btn" type="button" id="eSet">الإعدادات</button>
+<button class="btn" type="button" id="eAds">الإعلانات</button>
 <button class="btn" type="button" id="eClear">مسح الكل</button>
 <button class="btn" type="button" id="eCopy">نسخ البيانات</button>
 <button class="btn r" type="button" id="eSave">حفظ للجميع</button>
@@ -252,18 +254,7 @@ dialog::backdrop{background:rgba(30,30,10,.5)}
 </div>
 <div class="grid2"><label class="fld">عنوان الإعلان<input id="sAd"></label><label class="fld">رقم الواتساب<input id="sWa" dir="ltr" inputmode="tel"></label></div>
 <label class="fld">الخاتمة<textarea id="sNote" rows="2"></textarea></label>
-<fieldset class="pfs"><legend>الإعلان المتحرك أعلى الصفحة</legend>
-<label class="chk"><input type="checkbox" id="pOn"> إظهار الإعلان</label>
-<img id="pPrev" alt="صورة الإعلان الحالية" hidden>
-<div class="dacts"><button class="btn" type="button" id="pPick">اختيار صورة الإعلان</button><button class="btn" type="button" id="pNoImg">بدون صورة</button><input type="file" id="pFile" accept="image/*" hidden></div>
-<p class="hint">ارفع صورة الإعلان كما أرسلها المعلن، مربعة أو عريضة، وتُصغَّر تلقائيًا. بدون صورة يظهر تصميم نصي.</p>
-<div class="grid2"><label class="fld">الشارة<input id="pBadge"></label><label class="fld">نص الزر<input id="pCta"></label></div>
-<label class="fld">العنوان الرئيسي<input id="pHead"></label>
-<label class="fld">الأقسام (افصل بينها بفاصلة)<input id="pCats"></label>
-<label class="fld">السطر الصغير<input id="pSub"></label>
-<div class="grid2"><label class="fld">الرابط<input id="pUrl" dir="ltr" inputmode="url"></label><label class="fld">الكلمة داخل الشاشة<input id="pName" dir="ltr"></label></div>
-<p class="hint">شريحة «مساحتك الإعلانية» تظهر تلقائيًا ما دام رقم الواتساب موجود.</p>
-</fieldset>
+
 <div class="dacts"><button class="btn g" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div>
 </form></dialog>
 
@@ -291,6 +282,23 @@ dialog::backdrop{background:rgba(30,30,10,.5)}
 <label class="fld">كلمة المرور<input type="password" id="lPw" autocomplete="current-password" inputmode="numeric" required></label>
 <p class="hint" id="lMsg"></p>
 <div class="dacts"><button class="btn g" type="submit" id="lGo">دخول</button><a class="btn" href="/" style="display:inline-flex;align-items:center;text-decoration:none">رجوع للجدول</a></div>
+</form></dialog>
+<dialog id="dlgAds"><form class="dlg" id="fAds">
+<h2>الإعلانات</h2>
+<label class="chk"><input type="checkbox" id="aOn"> إظهار شريط الإعلانات أعلى الصفحة</label>
+<label class="fld">مدة ظهور كل إعلان (بالثواني)<input id="aSec" type="number" min="3" max="30" inputmode="numeric"></label>
+<div id="aList"></div>
+<button class="btn" type="button" id="aAdd">＋ إعلان جديد</button>
+<input type="file" id="aFile" accept="image/*" hidden>
+<fieldset class="pfs"><legend>شريحة «مساحتك الإعلانية»</legend>
+<label class="chk"><input type="checkbox" id="spOn"> إظهارها</label>
+<div class="grid2"><label class="fld">الشارة<input id="sp_badge"></label><label class="fld">نص الزر<input id="sp_cta"></label></div>
+<label class="fld">العنوان<input id="sp_head"></label>
+<label class="fld">السطر الصغير<input id="sp_sub"></label>
+<p class="hint">الزر يفتح واتساب على الرقم المكتوب في «الإعدادات».</p>
+</fieldset>
+<p class="hint">ضع كلمة بين نجمتين *هكذا* لتظهر ملوّنة في العنوان. بعد الحفظ اضغط «حفظ للجميع» لينتشر التغيير.</p>
+<div class="dacts"><button class="btn g" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div>
 </form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -428,19 +436,46 @@ const pInfo=()=>{const{ok,bad,days}=pRun();$('#pInfo').textContent='تم الت�
 $('#pT').addEventListener('input',pInfo);$('#pD').addEventListener('input',pInfo);
 $('#fPaste').addEventListener('submit',e=>{e.preventDefault();const{ok,days}=pRun();if(!ok.length){toast('ما تعرّفت على أي مباراة — تأكد من سطر اليوم أو التاريخ الافتراضي');return}
  if($('#pRep').checked)data.matches=data.matches.filter(m=>!days.has(m[0]));ok.forEach(m=>data.matches.push(m));$('#dlgPaste').close();changed();toast('أضيفت '+ok.length+' مباراة')});
-let pImg='',pAr=1;
-const showPImg=()=>{const im=$('#pPrev');im.hidden=!pImg;if(pImg)im.src=pImg;else im.removeAttribute('src')};
-$('#pPick').addEventListener('click',()=>$('#pFile').click());
-$('#pNoImg').addEventListener('click',()=>{pImg='';showPImg()});
-$('#pFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+/* ---------- ads editor ---------- */
+let AD=null,adPick=-1;
+const AF=[['url','الرابط (يفتح عند الضغط على الإعلان)',1],['badge','الشارة'],['cta','نص الزر'],['head','العنوان'],['cats','الأقسام (افصل بينها بفاصلة)'],['sub','السطر الصغير'],['name','الكلمة داخل الشاشة (للتصميم النصي فقط)',1]];
+function adsForm(){
+ $('#aOn').checked=AD.on!==false;$('#aSec').value=AD.sec||6;
+ const sp=AD.space;$('#spOn').checked=sp.on!==false;['badge','head','sub','cta'].forEach(k=>$('#sp_'+k).value=sp[k]||'');
+ const n=AD.items.length;
+ $('#aList').innerHTML=n?AD.items.map((p,i)=>'<fieldset class="pfs ad" data-i="'+i+'"><legend>إعلان '+(i+1)+'</legend>'+
+  '<div class="adtop"><label class="chk"><input type="checkbox" data-k="on"'+(p.on!==false?' checked':'')+'> ظاهر</label><span class="adbtns">'+
+  '<button class="ib" type="button" data-act="up" aria-label="تقديم الإعلان"'+(i?'':' disabled')+'>↑</button><button class="ib" type="button" data-act="down" aria-label="تأخير الإعلان"'+(i<n-1?'':' disabled')+'>↓</button><button class="btn" type="button" data-act="del">حذف</button></span></div>'+
+  (p.img?'<img class="aprev" src="'+esc(p.img)+'" alt="صورة الإعلان">':'<p class="hint">بدون صورة، يظهر تصميم نصي.</p>')+
+  '<div class="dacts"><button class="btn" type="button" data-act="pick">'+(p.img?'تغيير الصورة':'رفع صورة الإعلان')+'</button>'+(p.img?'<button class="btn" type="button" data-act="noimg">إزالة الصورة</button>':'')+'</div>'+
+  AF.map(([k,l,ltr])=>'<label class="fld">'+l+'<input data-k="'+k+'" value="'+esc(p[k]||'')+'"'+(ltr?' dir="ltr"':'')+'></label>').join('')+'</fieldset>').join(''):'<p class="hint">لا توجد إعلانات. اضغط «إعلان جديد».</p>';
+}
+$('#eAds').addEventListener('click',()=>{AD=JSON.parse(JSON.stringify(adsOf()));AD.items=AD.items||[];AD.space=Object.assign({},ADS0.space,AD.space||{});adsForm();$('#dlgAds').showModal()});
+$('#aList').addEventListener('input',e=>{const f=e.target.closest('.ad'),k=e.target.dataset.k;if(!f||!k)return;AD.items[+f.dataset.i][k]=e.target.type==='checkbox'?e.target.checked:e.target.value});
+$('#aList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.closest('.ad').dataset.i,a=b.dataset.act,it=AD.items;
+ if(a==='pick'){adPick=i;$('#aFile').click();return}
+ if(a==='up'&&i>0)[it[i-1],it[i]]=[it[i],it[i-1]];else if(a==='down'&&i<it.length-1)[it[i+1],it[i]]=[it[i],it[i+1]];
+ else if(a==='del'){if(!confirm('حذف «إعلان '+(i+1)+'»؟'))return;it.splice(i,1)}else if(a==='noimg'){it[i].img='';it[i].ar=1}
+ adsForm()});
+$('#aAdd').addEventListener('click',()=>{AD.items.push({on:true,badge:'',head:'',cats:'',sub:'',cta:'اشترك الآن',url:'',name:'',img:'',ar:1});adsForm();const l=$('#aList').lastElementChild;if(l){l.scrollIntoView({block:'nearest'});l.querySelector('[data-act=pick]').focus()}});
+$('#aFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||adPick<0)return;
  try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();URL.revokeObjectURL(u);
-  const k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+  const k=Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
-  let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>420000&&q>.45){q-=.1;d=c.toDataURL('image/jpeg',q)}
-  pImg=d;pAr=+(w/h).toFixed(3);showPImg();toast('تم تجهيز الصورة — اضغط «حفظ» ثم «حفظ للجميع»')}
+  let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>260000&&q>.45){q-=.1;d=c.toDataURL('image/jpeg',q)}
+  Object.assign(AD.items[adPick],{img:d,ar:+(w/h).toFixed(3)});adsForm();toast('تم تجهيز الصورة')}
  catch(err){toast('تعذّر قراءة الصورة، جرّب صورة JPG أو PNG')}});
-$('#eSet').addEventListener('click',()=>{const S=data.settings;$('#sTitle').value=S.title;$('#sSub').value=S.subtitle||'';$('#sHandle').value=S.handle||'';$('#sTg').value=S.tg||'';$('#sSn').value=S.snap||'';$('#sAd').value=S.adText||'';$('#sWa').value=S.wa||'';$('#sNote').value=S.note||'';const P=promoOf();pImg=P.img||'';pAr=+P.ar||1;showPImg();$('#pOn').checked=!!P.on;$('#pBadge').value=P.badge||'';$('#pCta').value=P.cta||'';$('#pHead').value=P.head||'';$('#pCats').value=P.cats||'';$('#pSub').value=P.sub||'';$('#pUrl').value=P.url||'';$('#pName').value=P.name||'';$('#dlgSet').showModal()});
-$('#fSet').addEventListener('submit',e=>{e.preventDefault();Object.assign(data.settings,{title:$('#sTitle').value.trim(),subtitle:$('#sSub').value.trim(),handle:$('#sHandle').value.trim(),tg:$('#sTg').value.trim().replace(/^@/,''),snap:$('#sSn').value.trim().replace(/^@/,''),adText:$('#sAd').value.trim(),wa:$('#sWa').value.trim(),note:$('#sNote').value.trim(),promo:{on:$('#pOn').checked,badge:$('#pBadge').value.trim(),cta:$('#pCta').value.trim(),head:$('#pHead').value.trim(),cats:$('#pCats').value.trim(),sub:$('#pSub').value.trim(),url:$('#pUrl').value.trim(),name:$('#pName').value.trim(),img:pImg,ar:pAr}});$('#dlgSet').close();changed()});
+$('#fAds').addEventListener('submit',e=>{e.preventDefault();
+ AD.on=$('#aOn').checked;AD.sec=Math.min(30,Math.max(3,Math.round(+$('#aSec').value)||6));
+ AD.space={on:$('#spOn').checked,badge:$('#sp_badge').value.trim(),head:$('#sp_head').value.trim(),sub:$('#sp_sub').value.trim(),cta:$('#sp_cta').value.trim()};
+ AD.items.forEach(p=>{for(const k of ['badge','head','cats','sub','cta','url','name'])p[k]=String(p[k]||'').trim()});
+ const bad=AD.items.findIndex(p=>p.on!==false&&(!p.url||!(p.img||p.head)));
+ if(bad>=0){toast('«إعلان '+(bad+1)+'» يحتاج رابط، وصورة أو عنوان');return}
+ const settings=Object.assign({},data.settings,{ads:AD});delete settings.promo;
+ if(JSON.stringify(Object.assign({},data,{settings})).length>900000){toast('حجم الصور كبير، قلّل عدد الإعلانات أو استخدم صورًا أصغر');return}
+ data.settings=settings;$('#dlgAds').close();changed();toast('تم — اضغط «حفظ للجميع» للنشر')});
+$('#eSet').addEventListener('click',()=>{const S=data.settings;$('#sTitle').value=S.title;$('#sSub').value=S.subtitle||'';$('#sHandle').value=S.handle||'';$('#sTg').value=S.tg||'';$('#sSn').value=S.snap||'';$('#sAd').value=S.adText||'';$('#sWa').value=S.wa||'';$('#sNote').value=S.note||'';$('#dlgSet').showModal()});
+$('#fSet').addEventListener('submit',e=>{e.preventDefault();Object.assign(data.settings,{title:$('#sTitle').value.trim(),subtitle:$('#sSub').value.trim(),handle:$('#sHandle').value.trim(),tg:$('#sTg').value.trim().replace(/^@/,''),snap:$('#sSn').value.trim().replace(/^@/,''),adText:$('#sAd').value.trim(),wa:$('#sWa').value.trim(),note:$('#sNote').value.trim()});$('#dlgSet').close();changed()});
 $('#eCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(data));toast('نسخت البيانات')}catch(e){toast('النسخ غير متاح هنا')}});
 
 let artP=null;const art=()=>artP||(artP=(window.claude&&claude.use)?claude.use('artifact').catch(()=>null):Promise.resolve(null));
@@ -531,45 +566,48 @@ $('#xTxt').addEventListener('click',async()=>{const S=ST();const sep='----------
  try{await navigator.clipboard.writeText(txt);toast('نُسخ الجدول كنص بنفس التنسيق')}catch(e){toast('النسخ غير متاح هنا')}});
 
 /* ---------- promo banner ---------- */
-const PROMO0={on:true,badge:'عرض اليوم',head:'خصم 50% + 3 أشهر هدية',cats:'مباريات، أفلام، مسلسلات، قنوات',sub:'اشتراك واحد يعمل على جميع الأجهزة • التفعيل فوري',cta:'اشترك الآن',url:'https://tabelive.com/BEbxEa',name:'IPTV',img:'/ads/iptv.jpg',ar:1};
-const promoOf=()=>Object.assign({},PROMO0,data.settings.promo||{});
+const WAP='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
+const ADS0={on:true,sec:6,items:[{on:true,badge:'عرض اليوم',head:'خصم 50% + 3 أشهر هدية',cats:'مباريات، أفلام، مسلسلات، قنوات',sub:'اشتراك واحد يعمل على جميع الأجهزة • التفعيل فوري',cta:'اشترك الآن',url:'https://tabelive.com/BEbxEa',name:'IPTV',img:'/ads/iptv.jpg',ar:1}],
+ space:{on:true,badge:'أعلن معنا',head:'مساحتك الإعلانية *هنا*',sub:'بأسعار رمزية — إعلانك يظهر لكل زوار جدول المباريات يوميًا',cta:'احجز عبر واتساب'}};
+const adsOf=()=>{const a=data.settings.ads;return a&&Array.isArray(a.items)?a:ADS0};
+const emph=t=>esc(t).replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/(^|[^>\d])(\d+\s*%)/g,'$1<em>$2</em>');
+const normUrl=u=>{u=String(u||'').trim();return !u?'':/^https?:\/\//i.test(u)?u:'https://'+u};
 const CATI={'مباريات':'<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/>','أفلام':'<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9L5 4h15l-1.5 5M9.5 4L8 9M15 4l-1.5 5"/>','مسلسلات':'<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M10 8.3v5.4l4.4-2.7z"/><path d="M8 20.5h8"/>','قنوات':'<rect x="3" y="8" width="18" height="12.5" rx="2"/><path d="M8 3.5l4 4.5 4-4.5"/>'};
 const PLAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
-let promoSig='',promoIx=0,promoHold=false;
+let promoSig='',promoIx=0,promoHold=false,promoAt=0;
 function renderPromo(){
- const S=data.settings,p=promoOf(),box=$('#promo');
+ const S=data.settings,A=adsOf(),box=$('#promo');
  const waN=String(S.wa||'').replace(/\D/g,''),waI=waN.startsWith('05')?'966'+waN.slice(1):waN;
- const sig=JSON.stringify([p,waI]);if(sig===promoSig)return;promoSig=sig;
- const url=/^https?:\/\//i.test(p.url)?p.url:(p.url?'https://'+p.url:'');
+ const sig=JSON.stringify([A,waI,S.title]);if(sig===promoSig)return;promoSig=sig;
  const sl=[];
- if(p.on&&url&&(p.img||p.head)){
-  const cats=String(p.cats||'').split(/[،,]/).map(c=>c.trim()).filter(Boolean);
-  const txt=(p.badge?'<span class="pbadge"><i></i>'+esc(p.badge)+'</span>':'')+(p.head?'<b class="ph">'+esc(p.head).replace(/(\d+\s*%)/g,'<em>$1</em>')+'</b>':'')+
-   (cats.length?'<ul class="pcats">'+cats.map(c=>'<li><svg viewBox="0 0 24 24" aria-hidden="true">'+(CATI[c]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'+esc(c)+'</li>').join('')+'</ul>':'')+(p.sub?'<span class="psub">'+esc(p.sub)+'</span>':'');
-  if(p.img){const wide=(+p.ar||1)>=2,src=esc(p.img);
-   sl.push('<a class="ps p-img'+(wide?' wide':'')+'" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><span class="pbg" style="background-image:url(\''+src+'\')"></span><span class="ptag">إعلان</span><img class="pimg" src="'+src+'" alt="'+esc(p.head||'إعلان')+'" decoding="async">'+
-    (wide||!txt?'':'<span class="pt">'+txt+'</span>')+'<span class="pcta">'+esc(p.cta||'اشترك الآن')+PLAY+'</span></a>');
-  }else
-  sl.push('<a class="ps p-tv" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><span class="ptag">إعلان</span><span class="pt">'+
-   (p.badge?'<span class="pbadge"><i></i>'+esc(p.badge)+'</span>':'')+
-   '<b class="ph">'+esc(p.head).replace(/(\d+\s*%)/g,'<em>$1</em>')+'</b>'+
-   (cats.length?'<ul class="pcats">'+cats.map(c=>'<li><svg viewBox="0 0 24 24" aria-hidden="true">'+(CATI[c]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'+esc(c)+'</li>').join('')+'</ul>':'')+
-   (p.sub?'<span class="psub">'+esc(p.sub)+'</span>':'')+'</span>'+
-   '<span class="pside"><svg class="ptv" viewBox="0 0 120 104" aria-hidden="true"><defs><linearGradient id="ptvg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#64e3ff"/><stop offset="1" stop-color="#e48dff"/></linearGradient></defs><path d="M42 9l18 20 18-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="8" r="6" fill="#fff"/><circle cx="78" cy="8" r="6" fill="#fff"/><rect x="7" y="30" width="106" height="68" rx="20" fill="rgba(255,255,255,.07)" stroke="url(#ptvg)" stroke-width="5"/><text x="60" y="73" text-anchor="middle" fill="#fff" font-family="Almarai,Arial,sans-serif" font-weight="800" font-size="'+(String(p.name||'').length>5?18:26)+'">'+esc(p.name||'')+'</text></svg>'+
-   '<span class="pcta">'+esc(p.cta||'اشترك الآن')+PLAY+'</span></span></a>');
- }
- if(waI){
-  const msg=encodeURIComponent('السلام عليكم، أبغى أستفسر عن الإعلان في موقع '+(S.title||'جدول المباريات'));
-  sl.push('<a class="ps p-ad" href="https://wa.me/'+waI+'?text='+msg+'" target="_blank" rel="noopener"><span class="frame"></span>'+
-   '<span class="pmeg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l7 4.5v-15L7 9H4.5A1.5 1.5 0 0 0 3 10.5z"/><path d="M18 8.5a5 5 0 0 1 0 7"/><path d="M20.5 6a8.5 8.5 0 0 1 0 12"/><path d="M7 15l1.2 5H11l-1-4.6"/></svg></span>'+
-   '<span class="pt"><span class="pbadge">أعلن معنا</span><b class="ph">مساحتك الإعلانية <em>هنا</em></b><span class="psub">بأسعار رمزية — إعلانك يظهر لكل زوار جدول المباريات يوميًا</span></span>'+
-   '<span class="pcta"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>احجز عبر واتساب</span></a>');
+ if(A.on!==false){
+  for(const p of A.items||[]){
+   const url=normUrl(p&&p.url);if(!p||p.on===false||!url||!(p.img||p.head))continue;
+   const cats=String(p.cats||'').split(/[،,]/).map(c=>c.trim()).filter(Boolean);
+   const txt=(p.badge?'<span class="pbadge"><i></i>'+esc(p.badge)+'</span>':'')+(p.head?'<b class="ph">'+emph(p.head)+'</b>':'')+
+    (cats.length?'<ul class="pcats">'+cats.map(c=>'<li><svg viewBox="0 0 24 24" aria-hidden="true">'+(CATI[c]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'+esc(c)+'</li>').join('')+'</ul>':'')+(p.sub?'<span class="psub">'+esc(p.sub)+'</span>':'');
+   const cta='<span class="pcta">'+esc(p.cta||'اشترك الآن')+PLAY+'</span>';
+   if(p.img){const wide=(+p.ar||1)>=2,src=esc(p.img);
+    sl.push('<a class="ps p-img'+(wide?' wide':'')+'" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><span class="pbg" style="background-image:url(\''+src+'\')"></span><span class="ptag">إعلان</span><img class="pimg" src="'+src+'" alt="'+esc(p.head||'إعلان')+'" decoding="async">'+(wide||!txt?'':'<span class="pt">'+txt+'</span>')+cta+'</a>');
+   }else{
+    sl.push('<a class="ps p-tv" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><span class="ptag">إعلان</span><span class="pt">'+txt+'</span><span class="pside">'+
+     (p.name?'<svg class="ptv" viewBox="0 0 120 104" aria-hidden="true"><defs><linearGradient id="ptvg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#64e3ff"/><stop offset="1" stop-color="#e48dff"/></linearGradient></defs><path d="M42 9l18 20 18-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="8" r="6" fill="#fff"/><circle cx="78" cy="8" r="6" fill="#fff"/><rect x="7" y="30" width="106" height="68" rx="20" fill="rgba(255,255,255,.07)" stroke="url(#ptvg)" stroke-width="5"/><text x="60" y="73" text-anchor="middle" fill="#fff" font-family="Almarai,Arial,sans-serif" font-weight="800" font-size="'+(String(p.name).length>5?18:26)+'">'+esc(p.name)+'</text></svg>':'')+cta+'</span></a>');
+   }
+  }
+  const sp=Object.assign({},ADS0.space,A.space||{});
+  if(sp.on!==false&&waI){
+   const msg=encodeURIComponent('السلام عليكم، أبغى أستفسر عن الإعلان في موقع '+(S.title||'جدول المباريات'));
+   sl.push('<a class="ps p-ad" href="https://wa.me/'+waI+'?text='+msg+'" target="_blank" rel="noopener"><span class="frame"></span>'+
+    '<span class="pmeg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l7 4.5v-15L7 9H4.5A1.5 1.5 0 0 0 3 10.5z"/><path d="M18 8.5a5 5 0 0 1 0 7"/><path d="M20.5 6a8.5 8.5 0 0 1 0 12"/><path d="M7 15l1.2 5H11l-1-4.6"/></svg></span>'+
+    '<span class="pt">'+(sp.badge?'<span class="pbadge">'+esc(sp.badge)+'</span>':'')+(sp.head?'<b class="ph">'+emph(sp.head)+'</b>':'')+(sp.sub?'<span class="psub">'+esc(sp.sub)+'</span>':'')+'</span>'+
+    '<span class="pcta"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#25d366"><path d="'+WAP+'"/></svg>'+esc(sp.cta||'احجز عبر واتساب')+'</span></a>');
+  }
  }
  box.hidden=!sl.length;
  box.innerHTML=sl.length?'<div class="pv">'+sl.join('')+'</div>'+(sl.length>1?'<div class="pdots">'+sl.map((_,i)=>'<button type="button" aria-label="الإعلان '+(i+1)+' من '+sl.length+'"></button>').join('')+'</div>':''):'';
  showPromo(Math.min(promoIx,sl.length-1));
 }
-function showPromo(i){const ps=[...document.querySelectorAll('#promo .ps')];if(!ps.length)return;promoIx=(i+ps.length)%ps.length;
+function showPromo(i){const ps=[...document.querySelectorAll('#promo .ps')];if(!ps.length)return;promoIx=(i+ps.length)%ps.length;promoAt=Date.now();
  ps.forEach((el,k)=>{const on=k===promoIx;el.classList.toggle('on',on);el.inert=!on;el.setAttribute('aria-hidden',String(!on))});
  document.querySelectorAll('#promo .pdots button').forEach((b,k)=>b.setAttribute('aria-current',String(k===promoIx)))}
 {const box=$('#promo'),RM=matchMedia('(prefers-reduced-motion: reduce)');let x0=null;
@@ -578,7 +616,7 @@ function showPromo(i){const ps=[...document.querySelectorAll('#promo .ps')];if(!
  box.addEventListener('click',e=>{const b=e.target.closest('.pdots button');if(b)showPromo([...b.parentNode.children].indexOf(b))});
  box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
  box.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45)showPromo(promoIx+(dx>0?1:-1))});
- setInterval(()=>{if(!promoHold&&!RM.matches&&!document.hidden)showPromo(promoIx+1)},6500);
+ setInterval(()=>{if(!promoHold&&!RM.matches&&!document.hidden&&Date.now()-promoAt>=(+adsOf().sec||6)*1000)showPromo(promoIx+1)},500);
  const dl=$('#btnExport');try{if(localStorage.getItem('mx-dl-seen'))dl.classList.add('seen')}catch(e){}
  dl.addEventListener('click',()=>{dl.classList.add('seen');try{localStorage.setItem('mx-dl-seen','1')}catch(e){}});
 }
