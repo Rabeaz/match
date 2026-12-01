@@ -11,3 +11,5 @@
 5. Deployments ← آخر نشر ← Redeploy.
 
 الرابط يكون: `اسم-المشروع.vercel.app` وللتحرير: `اسم-المشروع.vercel.app/edit`
+
+الموقع المنشور: https://mtoday.vercel.app — التحرير: https://mtoday.vercel.app/edit
