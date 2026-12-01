@@ -76,7 +76,7 @@ mark{background:#ffe066;color:inherit;border-radius:3px}
 .dot2{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--red);vertical-align:-2px;margin-inline-end:2px}
 .dia{display:inline-block;width:13px;height:13px;background:var(--red);transform:rotate(45deg);margin-inline:4px}
 .note{white-space:pre-line;text-align:center;font-size:clamp(15px,2.4vw,20px);margin:6px 0 0;text-wrap:balance}
-.edl{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px;font-weight:400;font-size:13px;display:block;margin:16px auto 0}
+.edl{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px;font-weight:400;font-size:13px;display:block;margin:16px auto 0}.edl[hidden]{display:none}
 .ebar{position:fixed;inset-inline:0;bottom:0;z-index:8;background:#1f2a1a;color:#fff;padding:8px 10px;display:none}
 .editing .ebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
 .editing .sheet{padding-bottom:120px}
@@ -300,7 +300,7 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
 
 /* ---------- editing ---------- */
 const setEditing=v=>{state.editing=v;document.body.classList.toggle('editing',v);render()};
-$('#btnEdit').addEventListener('click',()=>setEditing(!state.editing));
+$('#btnEdit').addEventListener('click',()=>{if(!WEB)setEditing(!state.editing)});
 $('#eClose').addEventListener('click',()=>setEditing(false));
 function changed(){state.dirty=true;try{localStorage.setItem(LSK,JSON.stringify(data))}catch(e){}render()}
 $('#fC').innerHTML=Object.entries(COMPS).map(([k,v])=>'<option value="'+k+'">'+esc(v[0])+'</option>').join('');
