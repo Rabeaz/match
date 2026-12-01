@@ -159,8 +159,8 @@ dialog::backdrop{background:rgba(30,30,10,.5)}
 .p-img .pimg,.p-img .pt,.p-img .pcta{position:relative;z-index:1}
 .p-img .ptag{z-index:2}
 .pimg{flex:none;display:block;height:clamp(160px,22vw,210px);width:auto;max-width:46%;object-fit:contain;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.p-img.wide{padding:0}
-.p-img.wide .pimg{width:100%;max-width:none;height:auto;max-height:280px;object-fit:cover;border-radius:0;box-shadow:none}
+.p-img.wide{padding:0;min-height:0}
+.p-img.wide .pimg{width:100%;max-width:none;height:auto;max-height:none;border-radius:0;box-shadow:none}.p-img.wide::after{z-index:2}
 .p-img.wide .pcta{position:absolute;bottom:12px;inset-inline-end:14px}
 @media(max-width:620px){.p-img{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}.p-img .pimg{height:124px;max-width:42%}.p-img .pt{flex:1 1 0;padding-top:16px;gap:6px}.p-img .ph{font-size:19px}.p-img .pcats{display:none}.p-img .psub{font-size:13px}.p-img:not(.wide) .pcta{flex-basis:100%;justify-content:center}}
 @media(max-width:620px){.p-ad{flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;gap:12px;padding:20px 18px 18px}.p-ad .pmeg{display:grid;width:64px;box-shadow:0 0 0 6px rgba(245,240,198,.18)}.p-ad .pt{flex:1 1 0;padding-top:0;gap:6px}.p-ad .ph{font-size:20px}.p-ad .psub{font-size:13px}.p-ad .pcta{flex-basis:100%;justify-content:center;align-self:auto}.p-img{align-content:center}}
@@ -460,9 +460,9 @@ $('#aList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');
 $('#aAdd').addEventListener('click',()=>{AD.items.push({on:true,badge:'',head:'',cats:'',sub:'',cta:'اشترك الآن',url:'',name:'',img:'',ar:1});adsForm();const l=$('#aList').lastElementChild;if(l){l.scrollIntoView({block:'nearest'});l.querySelector('[data-act=pick]').focus()}});
 $('#aFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||adPick<0)return;
  try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();URL.revokeObjectURL(u);
-  const k=Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+  const k=Math.min(1,(im.naturalWidth/im.naturalHeight>=2?1600:800)/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
-  let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>260000&&q>.45){q-=.1;d=c.toDataURL('image/jpeg',q)}
+  let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>320000&&q>.45){q-=.1;d=c.toDataURL('image/jpeg',q)}
   Object.assign(AD.items[adPick],{img:d,ar:+(w/h).toFixed(3)});adsForm();toast('تم تجهيز الصورة')}
  catch(err){toast('تعذّر قراءة الصورة، جرّب صورة JPG أو PNG')}});
 $('#fAds').addEventListener('submit',e=>{e.preventDefault();
@@ -588,7 +588,7 @@ function renderPromo(){
     (cats.length?'<ul class="pcats">'+cats.map(c=>'<li><svg viewBox="0 0 24 24" aria-hidden="true">'+(CATI[c]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'+esc(c)+'</li>').join('')+'</ul>':'')+(p.sub?'<span class="psub">'+esc(p.sub)+'</span>':'');
    const cta='<span class="pcta">'+esc(p.cta||'اشترك الآن')+PLAY+'</span>';
    if(p.img){const wide=(+p.ar||1)>=2,src=esc(p.img);
-    sl.push('<a class="ps p-img'+(wide?' wide':'')+'" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><span class="pbg" style="background-image:url(\''+src+'\')"></span><span class="ptag">إعلان</span><img class="pimg" src="'+src+'" alt="'+esc(p.head||'إعلان')+'" decoding="async">'+(wide||!txt?'':'<span class="pt">'+txt+'</span>')+cta+'</a>');
+    sl.push('<a class="ps p-img'+(wide?' wide':'')+'" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><span class="pbg" style="background-image:url(\''+src+'\')"></span><span class="ptag">إعلان</span><img class="pimg" src="'+src+'" alt="'+esc(p.head||'إعلان')+'" decoding="async">'+(wide||!txt?'':'<span class="pt">'+txt+'</span>')+(wide?'':cta)+'</a>');
    }else{
     sl.push('<a class="ps p-tv" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><span class="ptag">إعلان</span><span class="pt">'+txt+'</span><span class="pside">'+
      (p.name?'<svg class="ptv" viewBox="0 0 120 104" aria-hidden="true"><defs><linearGradient id="ptvg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#64e3ff"/><stop offset="1" stop-color="#e48dff"/></linearGradient></defs><path d="M42 9l18 20 18-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="8" r="6" fill="#fff"/><circle cx="78" cy="8" r="6" fill="#fff"/><rect x="7" y="30" width="106" height="68" rx="20" fill="rgba(255,255,255,.07)" stroke="url(#ptvg)" stroke-width="5"/><text x="60" y="73" text-anchor="middle" fill="#fff" font-family="Almarai,Arial,sans-serif" font-weight="800" font-size="'+(String(p.name).length>5?18:26)+'">'+esc(p.name)+'</text></svg>':'')+cta+'</span></a>');
