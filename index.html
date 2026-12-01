@@ -3,7 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أبرز مباريات الشهر</title>
+<title>مباريات اليوم — أبرز مباريات الشهر</title>
+<meta name="description" content="جدول أبرز مباريات الشهر بتوقيت السعودية: الدوري السعودي والإنجليزي والإسباني ودوري الأبطال وغيرها.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مباريات اليوم">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://mtoday.vercel.app/">
+<meta property="og:title" content="مباريات اليوم — أبرز مباريات الشهر">
+<meta property="og:description" content="جدول أبرز مباريات الشهر بتوقيت السعودية: الدوري السعودي والإنجليزي والإسباني ودوري الأبطال وغيرها.">
+<meta property="og:image" content="https://mtoday.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مباريات اليوم — جدول أبرز مباريات الشهر">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mtoday.vercel.app/og.jpg">
+<meta name="theme-color" content="#f5f0c6">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
@@ -439,7 +455,7 @@ $('#fPaste').addEventListener('submit',e=>{e.preventDefault();const{ok,days}=pRu
 /* ---------- ads editor ---------- */
 let AD=null,adPick=-1;
 const AF=[['url','الرابط (يفتح عند الضغط على الإعلان)',1,''],['badge','الشارة',0,'tx'],['cta','نص الزر',0,'tx'],['head','العنوان',0,'tx'],['cats','الأقسام (افصل بينها بفاصلة)',0,'tx'],['sub','السطر الصغير',0,'tx'],['name','الكلمة داخل الشاشة',1,'tn']];
-const ATYPES=[['card','صورة مع نص وزر'],['banner','بنر صورة كامل'],['text','نص فقط (بدون صورة)']];
+const ATYPES=[['card','بنر — صورة مع عنوان وزر'],['banner','صورة — تصميم المعلن الجاهز كامل'],['text','نص فقط — بدون صورة']];
 function adsForm(){
  $('#aOn').checked=AD.on!==false;$('#aSec').value=AD.sec||6;
  const sp=AD.space;$('#spOn').checked=sp.on!==false;['badge','head','sub','cta'].forEach(k=>$('#sp_'+k).value=sp[k]||'');
@@ -448,7 +464,7 @@ function adsForm(){
   '<div class="adtop"><label class="chk"><input type="checkbox" data-k="on"'+(p.on!==false?' checked':'')+'> ظاهر</label><span class="adbtns">'+
   '<button class="ib" type="button" data-act="up" aria-label="تقديم الإعلان"'+(i?'':' disabled')+'>↑</button><button class="ib" type="button" data-act="down" aria-label="تأخير الإعلان"'+(i<n-1?'':' disabled')+'>↓</button><button class="btn" type="button" data-act="del">حذف</button></span></div>'+
   '<label class="fld">نوع الإعلان<select data-k="type">'+ATYPES.map(([v,l])=>'<option value="'+v+'"'+(v===ty?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
-  '<p class="hint">'+(ty==='banner'?'ارفع البنر كما صممه المعلن (يفضّل عريض 4:1 مثل 2000×500). الصورة تملأ الشريط وكل البنر قابل للضغط.':ty==='card'?'صورة المعلن (مربعة أو قريبة منها) يظهر بجانبها العنوان والزر.':'تصميم نصي بالعنوان والشارة والزر، بدون صورة.')+'</p>'+
+  '<p class="hint">'+(ty==='banner'?'ارفع الصورة كما صممها المعلن (الأفضل عريضة 4:1 مثل 2000×500). تملأ الشريط كامل، والضغط عليها يفتح الرابط.':ty==='card'?'صورة المعلن (مربعة أو قريبة منها) وبجانبها العنوان والأقسام والزر.':'تصميم بالعنوان والشارة والزر، بدون صورة.')+'</p>'+
   '<div class="im">'+(p.img?'<img class="aprev" src="'+esc(p.img)+'" alt="صورة الإعلان">':'')+
   '<div class="dacts"><button class="btn" type="button" data-act="pick">'+(p.img?'تغيير الصورة':'رفع صورة الإعلان')+'</button>'+(p.img?'<button class="btn" type="button" data-act="noimg">إزالة الصورة</button>':'')+'</div></div>'+
   AF.map(([k,l,ltr,c])=>'<label class="fld '+c+'">'+l+'<input data-k="'+k+'" value="'+esc(p[k]||'')+'"'+(ltr?' dir="ltr"':'')+'></label>').join('')+'</fieldset>'}).join(''):'<p class="hint">لا توجد إعلانات. اضغط «إعلان جديد».</p>';
