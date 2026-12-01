@@ -160,11 +160,11 @@ dialog::backdrop{background:rgba(30,30,10,.5)}
 .p-img .ptag{z-index:2}
 .pimg{flex:none;display:block;height:clamp(160px,22vw,210px);width:auto;max-width:46%;object-fit:contain;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .p-img.wide{padding:0;min-height:0}
-.p-img.wide .pimg{width:100%;max-width:none;height:auto;max-height:none;border-radius:0;box-shadow:none}.p-img.wide::after{z-index:2}
+.p-img.wide{justify-content:center}.p-img.wide .pimg{width:100%;max-width:none;height:auto;max-height:340px;object-fit:contain;border-radius:0;box-shadow:none}.p-img.wide::after{z-index:2}
 .p-img.wide .pcta{position:absolute;bottom:12px;inset-inline-end:14px}
 @media(max-width:620px){.p-img{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}.p-img .pimg{height:124px;max-width:42%}.p-img .pt{flex:1 1 0;padding-top:16px;gap:6px}.p-img .ph{font-size:19px}.p-img .pcats{display:none}.p-img .psub{font-size:13px}.p-img:not(.wide) .pcta{flex-basis:100%;justify-content:center}}
 @media(max-width:620px){.p-ad{flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;gap:12px;padding:20px 18px 18px}.p-ad .pmeg{display:grid;width:64px;box-shadow:0 0 0 6px rgba(245,240,198,.18)}.p-ad .pt{flex:1 1 0;padding-top:0;gap:6px}.p-ad .ph{font-size:20px}.p-ad .psub{font-size:13px}.p-ad .pcta{flex-basis:100%;justify-content:center;align-self:auto}.p-img{align-content:center}}
-#aList{display:flex;flex-direction:column;gap:12px}.adtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.adbtns{display:flex;align-items:center;gap:6px}.adbtns .ib:disabled{opacity:.35;cursor:default}.aprev{max-width:100%;max-height:130px;border-radius:12px;border:1px solid var(--bd);align-self:flex-start}
+#aList{display:flex;flex-direction:column;gap:12px}.ad .im{display:flex;flex-direction:column;gap:8px}.ad.t-banner .tx,.ad:not(.t-text) .tn,.ad.t-text .im{display:none}.fld select{min-height:44px;border:1.5px solid var(--bd);border-radius:999px;padding:8px 16px;background:#fff;font-size:16px;font-weight:700}.adtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.adbtns{display:flex;align-items:center;gap:6px}.adbtns .ib:disabled{opacity:.35;cursor:default}.aprev{max-width:100%;max-height:130px;border-radius:12px;border:1px solid var(--bd);align-self:flex-start}
 .siteinfo{margin:16px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .stats[hidden]{display:none}
@@ -438,39 +438,43 @@ $('#fPaste').addEventListener('submit',e=>{e.preventDefault();const{ok,days}=pRu
  if($('#pRep').checked)data.matches=data.matches.filter(m=>!days.has(m[0]));ok.forEach(m=>data.matches.push(m));$('#dlgPaste').close();changed();toast('أضيفت '+ok.length+' مباراة')});
 /* ---------- ads editor ---------- */
 let AD=null,adPick=-1;
-const AF=[['url','الرابط (يفتح عند الضغط على الإعلان)',1],['badge','الشارة'],['cta','نص الزر'],['head','العنوان'],['cats','الأقسام (افصل بينها بفاصلة)'],['sub','السطر الصغير'],['name','الكلمة داخل الشاشة (للتصميم النصي فقط)',1]];
+const AF=[['url','الرابط (يفتح عند الضغط على الإعلان)',1,''],['badge','الشارة',0,'tx'],['cta','نص الزر',0,'tx'],['head','العنوان',0,'tx'],['cats','الأقسام (افصل بينها بفاصلة)',0,'tx'],['sub','السطر الصغير',0,'tx'],['name','الكلمة داخل الشاشة',1,'tn']];
+const ATYPES=[['card','صورة مع نص وزر'],['banner','بنر صورة كامل'],['text','نص فقط (بدون صورة)']];
 function adsForm(){
  $('#aOn').checked=AD.on!==false;$('#aSec').value=AD.sec||6;
  const sp=AD.space;$('#spOn').checked=sp.on!==false;['badge','head','sub','cta'].forEach(k=>$('#sp_'+k).value=sp[k]||'');
  const n=AD.items.length;
- $('#aList').innerHTML=n?AD.items.map((p,i)=>'<fieldset class="pfs ad" data-i="'+i+'"><legend>إعلان '+(i+1)+'</legend>'+
+ $('#aList').innerHTML=n?AD.items.map((p,i)=>{const ty=adType(p);return '<fieldset class="pfs ad t-'+ty+'" data-i="'+i+'"><legend>إعلان '+(i+1)+'</legend>'+
   '<div class="adtop"><label class="chk"><input type="checkbox" data-k="on"'+(p.on!==false?' checked':'')+'> ظاهر</label><span class="adbtns">'+
   '<button class="ib" type="button" data-act="up" aria-label="تقديم الإعلان"'+(i?'':' disabled')+'>↑</button><button class="ib" type="button" data-act="down" aria-label="تأخير الإعلان"'+(i<n-1?'':' disabled')+'>↓</button><button class="btn" type="button" data-act="del">حذف</button></span></div>'+
-  (p.img?'<img class="aprev" src="'+esc(p.img)+'" alt="صورة الإعلان">':'<p class="hint">بدون صورة، يظهر تصميم نصي.</p>')+
-  '<div class="dacts"><button class="btn" type="button" data-act="pick">'+(p.img?'تغيير الصورة':'رفع صورة الإعلان')+'</button>'+(p.img?'<button class="btn" type="button" data-act="noimg">إزالة الصورة</button>':'')+'</div>'+
-  AF.map(([k,l,ltr])=>'<label class="fld">'+l+'<input data-k="'+k+'" value="'+esc(p[k]||'')+'"'+(ltr?' dir="ltr"':'')+'></label>').join('')+'</fieldset>').join(''):'<p class="hint">لا توجد إعلانات. اضغط «إعلان جديد».</p>';
+  '<label class="fld">نوع الإعلان<select data-k="type">'+ATYPES.map(([v,l])=>'<option value="'+v+'"'+(v===ty?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
+  '<p class="hint">'+(ty==='banner'?'ارفع البنر كما صممه المعلن (يفضّل عريض 4:1 مثل 2000×500). الصورة تملأ الشريط وكل البنر قابل للضغط.':ty==='card'?'صورة المعلن (مربعة أو قريبة منها) يظهر بجانبها العنوان والزر.':'تصميم نصي بالعنوان والشارة والزر، بدون صورة.')+'</p>'+
+  '<div class="im">'+(p.img?'<img class="aprev" src="'+esc(p.img)+'" alt="صورة الإعلان">':'')+
+  '<div class="dacts"><button class="btn" type="button" data-act="pick">'+(p.img?'تغيير الصورة':'رفع صورة الإعلان')+'</button>'+(p.img?'<button class="btn" type="button" data-act="noimg">إزالة الصورة</button>':'')+'</div></div>'+
+  AF.map(([k,l,ltr,c])=>'<label class="fld '+c+'">'+l+'<input data-k="'+k+'" value="'+esc(p[k]||'')+'"'+(ltr?' dir="ltr"':'')+'></label>').join('')+'</fieldset>'}).join(''):'<p class="hint">لا توجد إعلانات. اضغط «إعلان جديد».</p>';
 }
 $('#eAds').addEventListener('click',()=>{AD=JSON.parse(JSON.stringify(adsOf()));AD.items=AD.items||[];AD.space=Object.assign({},ADS0.space,AD.space||{});adsForm();$('#dlgAds').showModal()});
-$('#aList').addEventListener('input',e=>{const f=e.target.closest('.ad'),k=e.target.dataset.k;if(!f||!k)return;AD.items[+f.dataset.i][k]=e.target.type==='checkbox'?e.target.checked:e.target.value});
+$('#aList').addEventListener('input',e=>{const f=e.target.closest('.ad'),k=e.target.dataset.k;if(!f||!k)return;AD.items[+f.dataset.i][k]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(k==='type')adsForm()});
 $('#aList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.closest('.ad').dataset.i,a=b.dataset.act,it=AD.items;
  if(a==='pick'){adPick=i;$('#aFile').click();return}
  if(a==='up'&&i>0)[it[i-1],it[i]]=[it[i],it[i-1]];else if(a==='down'&&i<it.length-1)[it[i+1],it[i]]=[it[i],it[i+1]];
  else if(a==='del'){if(!confirm('حذف «إعلان '+(i+1)+'»؟'))return;it.splice(i,1)}else if(a==='noimg'){it[i].img='';it[i].ar=1}
  adsForm()});
-$('#aAdd').addEventListener('click',()=>{AD.items.push({on:true,badge:'',head:'',cats:'',sub:'',cta:'اشترك الآن',url:'',name:'',img:'',ar:1});adsForm();const l=$('#aList').lastElementChild;if(l){l.scrollIntoView({block:'nearest'});l.querySelector('[data-act=pick]').focus()}});
+$('#aAdd').addEventListener('click',()=>{AD.items.push({on:true,type:'banner',badge:'',head:'',cats:'',sub:'',cta:'اشترك الآن',url:'',name:'',img:'',ar:1});adsForm();const l=$('#aList').lastElementChild;if(l){l.scrollIntoView({block:'nearest'});l.querySelector('[data-act=pick]').focus()}});
 $('#aFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||adPick<0)return;
  try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();URL.revokeObjectURL(u);
   const k=Math.min(1,(im.naturalWidth/im.naturalHeight>=2?1600:800)/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
   let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>320000&&q>.45){q-=.1;d=c.toDataURL('image/jpeg',q)}
-  Object.assign(AD.items[adPick],{img:d,ar:+(w/h).toFixed(3)});adsForm();toast('تم تجهيز الصورة')}
+  const it=AD.items[adPick];Object.assign(it,{img:d,ar:+(w/h).toFixed(3)});if(!it.type||it.type==='text')it.type=w/h>=2?'banner':'card';adsForm();toast('تم تجهيز الصورة')}
  catch(err){toast('تعذّر قراءة الصورة، جرّب صورة JPG أو PNG')}});
 $('#fAds').addEventListener('submit',e=>{e.preventDefault();
  AD.on=$('#aOn').checked;AD.sec=Math.min(30,Math.max(3,Math.round(+$('#aSec').value)||6));
  AD.space={on:$('#spOn').checked,badge:$('#sp_badge').value.trim(),head:$('#sp_head').value.trim(),sub:$('#sp_sub').value.trim(),cta:$('#sp_cta').value.trim()};
  AD.items.forEach(p=>{for(const k of ['badge','head','cats','sub','cta','url','name'])p[k]=String(p[k]||'').trim()});
- const bad=AD.items.findIndex(p=>p.on!==false&&(!p.url||!(p.img||p.head)));
- if(bad>=0){toast('«إعلان '+(bad+1)+'» يحتاج رابط، وصورة أو عنوان');return}
+ AD.items.forEach(p=>{p.type=adType(p)});
+ const bad=AD.items.findIndex(p=>p.on!==false&&(!p.url||(p.type==='text'?!p.head:!p.img)));
+ if(bad>=0){const p=AD.items[bad];toast('«إعلان '+(bad+1)+'» يحتاج '+(!p.url?'رابط':p.type==='text'?'عنوان':'صورة'));return}
  const settings=Object.assign({},data.settings,{ads:AD});delete settings.promo;
  if(JSON.stringify(Object.assign({},data,{settings})).length>900000){toast('حجم الصور كبير، قلّل عدد الإعلانات أو استخدم صورًا أصغر');return}
  data.settings=settings;$('#dlgAds').close();changed();toast('تم — اضغط «حفظ للجميع» للنشر')});
@@ -567,10 +571,11 @@ $('#xTxt').addEventListener('click',async()=>{const S=ST();const sep='----------
 
 /* ---------- promo banner ---------- */
 const WAP='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
-const ADS0={on:true,sec:6,items:[{on:true,badge:'عرض اليوم',head:'خصم 50% + 3 أشهر هدية',cats:'مباريات، أفلام، مسلسلات، قنوات',sub:'اشتراك واحد يعمل على جميع الأجهزة • التفعيل فوري',cta:'اشترك الآن',url:'https://tabelive.com/BEbxEa',name:'IPTV',img:'/ads/iptv.jpg',ar:1}],
+const ADS0={on:true,sec:6,items:[{on:true,type:'card',badge:'عرض اليوم',head:'خصم 50% + 3 أشهر هدية',cats:'مباريات، أفلام، مسلسلات، قنوات',sub:'اشتراك واحد يعمل على جميع الأجهزة • التفعيل فوري',cta:'اشترك الآن',url:'https://tabelive.com/BEbxEa',name:'IPTV',img:'/ads/iptv.jpg',ar:1}],
  space:{on:true,badge:'أعلن معنا',head:'مساحتك الإعلانية *هنا*',sub:'بأسعار رمزية — إعلانك يظهر لكل زوار جدول المباريات يوميًا',cta:'احجز عبر واتساب'}};
 const adsOf=()=>{const a=data.settings.ads;return a&&Array.isArray(a.items)?a:ADS0};
 const emph=t=>esc(t).replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/(^|[^>\d])(\d+\s*%)/g,'$1<em>$2</em>');
+const adType=p=>p.type||(p.img?((+p.ar||1)>=2?'banner':'card'):'text');
 const normUrl=u=>{u=String(u||'').trim();return !u?'':/^https?:\/\//i.test(u)?u:'https://'+u};
 const CATI={'مباريات':'<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/>','أفلام':'<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.5 9L5 4h15l-1.5 5M9.5 4L8 9M15 4l-1.5 5"/>','مسلسلات':'<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M10 8.3v5.4l4.4-2.7z"/><path d="M8 20.5h8"/>','قنوات':'<rect x="3" y="8" width="18" height="12.5" rx="2"/><path d="M8 3.5l4 4.5 4-4.5"/>'};
 const PLAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
@@ -582,12 +587,12 @@ function renderPromo(){
  const sl=[];
  if(A.on!==false){
   for(const p of A.items||[]){
-   const url=normUrl(p&&p.url);if(!p||p.on===false||!url||!(p.img||p.head))continue;
+   const url=normUrl(p&&p.url),ty=p?adType(p):'';if(!p||p.on===false||!url||(ty==='text'?!p.head:!p.img))continue;
    const cats=String(p.cats||'').split(/[،,]/).map(c=>c.trim()).filter(Boolean);
    const txt=(p.badge?'<span class="pbadge"><i></i>'+esc(p.badge)+'</span>':'')+(p.head?'<b class="ph">'+emph(p.head)+'</b>':'')+
     (cats.length?'<ul class="pcats">'+cats.map(c=>'<li><svg viewBox="0 0 24 24" aria-hidden="true">'+(CATI[c]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'+esc(c)+'</li>').join('')+'</ul>':'')+(p.sub?'<span class="psub">'+esc(p.sub)+'</span>':'');
    const cta='<span class="pcta">'+esc(p.cta||'اشترك الآن')+PLAY+'</span>';
-   if(p.img){const wide=(+p.ar||1)>=2,src=esc(p.img);
+   if(ty!=='text'){const wide=ty==='banner',src=esc(p.img);
     sl.push('<a class="ps p-img'+(wide?' wide':'')+'" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><span class="pbg" style="background-image:url(\''+src+'\')"></span><span class="ptag">إعلان</span><img class="pimg" src="'+src+'" alt="'+esc(p.head||'إعلان')+'" decoding="async">'+(wide||!txt?'':'<span class="pt">'+txt+'</span>')+(wide?'':cta)+'</a>');
    }else{
     sl.push('<a class="ps p-tv" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><span class="ptag">إعلان</span><span class="pt">'+txt+'</span><span class="pside">'+
